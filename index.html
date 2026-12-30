@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedicPreneur Certificate Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy: #7A0D49;
+      --burgundy-dark: #570833;
+      --gold: #C5A059;
+      --bg: #FBF8FA;
+      --text: #1F1520;
+      --muted: #665865;
+      --border: #EAE0E6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: radial-gradient(circle at top center, #F5EBF1 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 520px;
+      width: 100%;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(87, 8, 51, 0.08);
+      overflow: hidden;
+      text-align: center;
+    }
+    .accent {
+      height: 6px;
+      background: linear-gradient(90deg, var(--burgundy), var(--gold), var(--burgundy));
+    }
+    .inner { padding: 36px 28px; }
+    .logo { height: 40px; width: auto; margin: 0 auto 20px; display: block; }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 34px;
+      margin-bottom: 10px;
+    }
+    p { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 24px; }
+    form { display: flex; gap: 10px; flex-wrap: wrap; }
+    input {
+      flex: 1 1 220px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus { border-color: var(--burgundy); }
+    button {
+      padding: 12px 22px;
+      border-radius: 10px;
+      border: none;
+      background: var(--burgundy);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:hover { background: var(--burgundy-dark); }
+    .error { color: #B91C1C; font-size: 13px; margin-top: 12px; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="accent"></div>
+    <div class="inner">
+      <img class="logo" src="assets/logo-transparent.png" alt="MedicPreneur" />
+      <h1>Certificate Verification</h1>
+      <p>Scan the QR code on any MedicPreneur Ventures Builders Bootcamp certificate, or enter its Certificate ID below to verify.</p>
+      <form id="verifyForm">
+        <input type="text" id="certId" placeholder="e.g. MP-2026-C1-001" required />
+        <button type="submit">Verify</button>
+      </form>
+      <div class="error" id="errorMsg"></div>
+    </div>
+  </div>
+  <script>
+    const MAP = {"MP-2026-C1-001": "tunwebaze-provia", "MP-2026-C1-002": "mike-mtanda", "MP-2026-C1-003": "hani-haliu", "MP-2026-C1-004": "pascalia-kiptoo", "MP-2026-C1-005": "abdelmadjid-tidjani-assidick", "MP-2026-C1-006": "angela-wanjiku", "MP-2026-C1-007": "yanet-birhanu", "MP-2026-C1-008": "cecilia-likhutcha", "MP-2026-C1-009": "martins-chidozie", "MP-2026-C1-010": "mawufemor-korsua-nestor", "MP-2026-C1-011": "emily-moyo", "MP-2026-C1-012": "mihiret-woldesenbet", "MP-2026-C1-013": "priscilla-nawita", "MP-2026-C1-014": "quainoo-betty-nana-yaa", "MP-2026-C1-015": "mugisha-pierre-christian"};
+    document.getElementById('verifyForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = document.getElementById('certId').value.trim().toUpperCase();
+      const slug = MAP[raw];
+      if (slug) {
+        window.location.href = 'c/' + slug + '/';
+      } else {
+        document.getElementById('errorMsg').textContent = 'Certificate ID not found. Please check the ID and try again.';
+      }
+    });
+  </script>
+</body>
+</html>

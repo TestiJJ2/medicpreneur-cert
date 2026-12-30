@@ -1,0 +1,8 @@
+certificates_raw/
+samples/
+qr_codes/
+graduates.json
+build_site.py
+generate_samples.py
+generate_all_qr.py
+__pycache__/
