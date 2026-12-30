@@ -1,6 +1,7 @@
 certificates_raw/
 samples/
 qr_codes/
+MedicPreneur_QR_Codes_All_15.zip
 graduates.json
 build_site.py
 generate_samples.py
